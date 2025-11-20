@@ -7,8 +7,6 @@ It empowers users with the information needed to make safer mobility decisions, 
 
 ## 📸 Screenshots
 
-> Replace the placeholder images with actual screenshots from your project.
-
 ### 🔐 Authentication Pages
 ![Signup Page](screenshots/signup.png)
 ![Login Page](screenshots/login.png)
