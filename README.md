@@ -1,167 +1,201 @@
-🛡️ SafeSphere – Women’s Safety Platform
+# 🛡️ SafeSphere – Women’s Safety Platform
 
-SafeSphere is a web platform designed to improve women’s safety by providing real-time safety insights, community-driven safety scores, safe route mapping, and incident reporting.
-It aims to empower users with the information they need to make safer mobility decisions, especially in metropolitan areas like Delhi.
+SafeSphere is a web platform designed to improve women’s safety by providing **real-time safety insights**, **safe route mapping**, **community safety ratings**, and **incident reporting**.  
+It empowers users with the information needed to make safer mobility decisions, especially in metropolitan areas like Delhi.
 
-⸻
+---
 
-🚀 Features
+## 📸 Screenshots
 
-🔐 User System
-	•	User signup & login
-	•	Secure authentication (JWT / sessions depending on your implementation)
-	•	Profile data stored safely
+> Replace the placeholder images with actual screenshots from your project.
 
-🗺️ Safe Route Mapping
-	•	Uses map APIs to calculate routes with safety factors
-	•	Highlights safer alternatives with:
-	•	Well-lit paths
-	•	Higher crowd density
-	•	Higher safety ratings
+### 🔐 Authentication Pages
+![Signup Page](screenshots/signup.png)
+![Login Page](screenshots/login.png)
 
-📍 Real-Time Safety Insights
-	•	Area-wise safety index
-	•	Crowd density indicators
-	•	Heatmaps based on:
-	•	Past incidents
-	•	User-submitted reports
-	•	Community safety feedback
+### 🗺️ Safe Route Map
+![Safe Route](screenshots/safe-route.png)
 
-📝 Incident Reporting
+### 📍 Real-Time Safety Heatmap
+![Heatmap](screenshots/heatmap.png)
 
-Users can anonymously report:
-	•	Harassment
-	•	Unsafe situations
-	•	Poor lighting
-	•	Suspicious activity
-These reports update the safety map for all users.
+### 📝 Incident Reporting
+![Incident Reporting](screenshots/incident-report.png)
 
-⭐ Community Safety Ratings
-	•	Each area has a safety score
-	•	Users can vote/report to keep the data fresh and relevant
+### ⭐ Community Ratings
+![Community Ratings](screenshots/community-ratings.png)
 
-🔄 Continuous Data Updating
-	•	Safety scores and incidents update dynamically
-	•	Designed to integrate future IoT devices like safety wearables
+---
 
-⸻
+## 🚀 Features
 
-🧠 Tech Stack
+### 🔐 User System
+- User signup & login  
+- Secure authentication  
+- User data stored safely  
 
-Frontend
-	•	React / Next.js (depending on repo setup)
-	•	Tailwind CSS / CSS Modules
-	•	Axios for API communication
+### 🗺️ Safe Route Mapping
+- Maps safer routes using safety factors  
+- Considers:
+  - Lighting quality  
+  - Crowd density  
+  - Reported incidents  
+  - Area safety index  
 
-Backend
-	•	Node.js + Express
-	•	MongoDB with Mongoose
-	•	JWT for authentication
-	•	Cloud deployment support (Render/Render/Heroku)
+### 📍 Real-Time Safety Insights
+- Area-wise safety index  
+- Heatmaps based on:
+  - Past incidents  
+  - User-submitted reports  
+  - Community safety scores  
 
-Integrations
-	•	Map API (OpenStreetMap / Google Maps / Mapbox)
-	•	Geolocation API
+### 📝 Incident Reporting
+Users can report:
+- Harassment  
+- Unsafe surroundings  
+- Suspicious activity  
+- Poor lighting  
 
-⸻
+### ⭐ Community Safety Ratings
+- Rate areas based on personal experience  
+- Ratings improve map recommendations  
 
-📦 Project Structure
+---
 
+## 🧠 Tech Stack
+
+### Frontend
+- React / Next.js  
+- Tailwind CSS  
+- Axios for API communication  
+
+### Backend
+- Node.js + Express  
+- MongoDB (Mongoose)  
+- JWT authentication  
+
+### Integrations
+- Map API (OpenStreetMap / Google Maps / Mapbox)  
+- Geolocation API  
+
+---
+
+## 📦 Project Structure
+
+```
 SafeSphere/
-│── backend/         # API, auth, routes, database models
-│── frontend/        # UI, pages, components
-│── public/          # Assets
+│── backend/          # API, routes, auth, database models
+│── frontend/         # UI components, pages, views
+│── public/           # Static assets
+│── screenshots/      # Add all screenshots here
 │── README.md
 └── ...
+```
 
+---
 
-⸻
+## ⚙️ Installation & Setup
 
-⚙️ Installation & Setup
-
-1. Clone the repository
-
+### 1. Clone the Repository
+```bash
 git clone https://github.com/adityabansal13/SafeSphere
 cd SafeSphere
+```
 
-2. Install backend dependencies
-
+### 2. Install Backend Dependencies
+```bash
 cd backend
 npm install
+```
 
-3. Install frontend dependencies
-
+### 3. Install Frontend Dependencies
+```bash
 cd ../frontend
 npm install
+```
 
-4. Environment Variables
+---
 
-Create .env files in both frontend and backend folders.
+## 🔧 Environment Variables
 
-Backend .env sample:
+Create `.env` files in both `frontend` and `backend`.
 
+### **Backend `.env` example**
+```
 PORT=5000
-MONGO_URI=<your_mongo_connection_string>
+MONGO_URI=<your_mongodb_uri>
 JWT_SECRET=<your_jwt_secret>
-MAP_API_KEY=<api_key_if_needed>
+MAP_API_KEY=<your_map_api_key>
+```
 
-Frontend .env sample:
-
+### **Frontend `.env` example**
+```
 VITE_API_URL=http://localhost:5000/api
-MAP_API_KEY=<api_key>
+MAP_API_KEY=<your_map_api_key>
+```
 
-5. Start backend
+---
 
+## ▶️ Running the App
+
+### Start Backend
+```bash
 cd backend
 npm run dev
+```
 
-6. Start frontend
-
+### Start Frontend
+```bash
 cd frontend
 npm run dev
+```
 
+Open in browser:
+👉 http://localhost:5173
 
-⸻
+---
 
-🧩 API Endpoints (Sample)
+## 🧩 API Endpoints (Sample)
 
-Method	Endpoint	Description
-POST	/auth/signup	Register new user
-POST	/auth/login	Login user
-GET	/safety/score/:area	Get safety index for area
-POST	/incident/report	Report an incident
-GET	/route/safe?from&to	Safe route generation
+| Method | Endpoint                 | Description               |
+|--------|----------------------------|---------------------------|
+| POST   | `/auth/signup`            | Register user             |
+| POST   | `/auth/login`             | Login user                |
+| GET    | `/safety/score/:area`     | Get safety index          |
+| POST   | `/incident/report`        | Report an incident        |
+| GET    | `/route/safe?from&to`     | Generate safe route       |
 
+---
 
-⸻
+## 🎯 Vision
 
-🛡️ Vision
+SafeSphere aims to use technology to make public spaces safer.  
+Long-term goals include:
 
-SafeSphere is built with the belief that technology can make public spaces safer.
-Our long-term vision includes:
-	•	AI-powered route risk prediction
-	•	Integration with wearable IoT safety devices
-	•	Panic-button alerts
-	•	Live SOS tracking
-	•	Community safety improvement campaigns
+- AI-powered crime prediction  
+- Integration with safety wearables (IoT)  
+- Panic button alerts  
+- Real-time SOS tracking  
+- Public awareness features  
 
-⸻
+---
 
-🤝 Contributing
+## 🤝 Contributing
 
-Contributions are welcome!
-You can open issues, submit PRs, or suggest improvements.
+Contributions are welcome — feel free to:
+- Open issues  
+- Submit pull requests  
+- Suggest new features  
 
-⸻
+---
 
-📄 License
+## 📄 License
 
-This project is licensed under the MIT License.
-You are free to use, modify, and distribute it.
+This project is licensed under the **MIT License**.
 
-⸻
+---
 
-👨‍💻 Author
+## 👨‍💻 Author
 
-Aditya Bansal
-Delighted to build tools that help make the world safer.
+**Aditya Bansal**  
+Dedicated to building solutions that enhance public safety.
